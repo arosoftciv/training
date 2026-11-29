@@ -1,0 +1,6 @@
+node_modules
+preview/
+out/render.log
+out/*_raw.mp4
+public/audio/mix_raw.wav
+public/audio/vo_b.mp3
