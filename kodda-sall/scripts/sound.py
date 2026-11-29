@@ -233,8 +233,14 @@ duck = 1 - 0.72 * att                       # ~ -11 dB
 music *= duck[:, None]; sfx *= (1 - 0.45 * att)[:, None]
 
 def rms(x): return np.sqrt(np.mean(x ** 2) + 1e-12)
-music *= 0.11 / rms(music); sfx *= 0.075 / rms(sfx)
-mix = np.stack([voice, voice], 1) * 0.55 + music + sfx
+v_out = voice * 0.55
+sp = att > 0.5                                   # voice-active samples
+v_rms = rms(v_out[sp])
+music *= (v_rms * 10 ** (-19 / 20)) / rms(music[sp])   # music ~19 dB under the voice while it speaks
+sfx *= (v_rms * 10 ** (-21 / 20)) / rms(sfx[sp])
+print('voice rms dB %.1f | music under voice %.1f | music in pauses %.1f | sfx %.1f' % (
+    20 * np.log10(v_rms), 20 * np.log10(rms(music[sp])), 20 * np.log10(rms(music[~sp][: int(188 * SR)])), 20 * np.log10(rms(sfx[sp]))))
+mix = np.stack([v_out, v_out], 1) + music + sfx
 # fade out
 nf = int(3.0 * SR); mix[-nf:] *= np.linspace(1, 0, nf)[:, None]
 mix /= np.max(np.abs(mix)) * 1.05

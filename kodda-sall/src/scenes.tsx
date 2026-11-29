@@ -313,7 +313,7 @@ export const Scene5: React.FC = () => {
         </div>
       </div>
       {/* 28 silhouettes -> 28 candles */}
-      <div style={{position: 'absolute', left: 90, top: 400, width: 900}}>
+      <div style={{position: 'absolute', left: 90, top: 400, width: 900, transform: `scale(${mix(1, 0.7, prog(t, v(82.6), v(83.8)))})`, transformOrigin: '50% 0%'}}>
         {new Array(28).fill(0).map((_, i) => {
           const c = i % cols, r = Math.floor(i / cols);
           const x = c * 128 + (r % 2) * 20, y = r * 190;
@@ -334,14 +334,14 @@ export const Scene5: React.FC = () => {
         <Tag color="#c9c2b3">Représentation symbolique · 28 victimes</Tag>
       </div>
       {/* period keywords */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1030, display: 'flex', justifyContent: 'center', gap: 26}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1050, display: 'flex', justifyContent: 'center', gap: 26}}>
         {[['ARRESTATIONS', 87.2], ['DISPARITIONS', 88.1], ['VIOLENCES', 88.9]].map(([w, s]: any) => {
           const p = prog(t, v(s), v(s) + 0.6);
           return <div key={w} style={{fontFamily: F.cond, fontSize: 76, color: '#efe6d2', opacity: p * (1 - prog(t, b - 0.4, b)),
             transform: `translateY(${(1 - p) * 40}px)`, letterSpacing: mix(14, 3, p)}}>{w}</div>;
         })}
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 940, textAlign: 'center', fontFamily: F.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 40, color: '#c9b79a',
+      <div style={{position: 'absolute', left: 0, right: 0, top: 975, textAlign: 'center', fontFamily: F.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 40, color: '#c9b79a',
         opacity: win(t, v(83.4), b)}}>graves violations des droits humains</div>
     </AbsoluteFill>
   );
