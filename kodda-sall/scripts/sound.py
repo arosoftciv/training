@@ -5,7 +5,8 @@ import json, subprocess, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 
 SR = 48000
-OFFSET = 0.4            # voice starts 0.4 s into the video
+INTRO = 1.2             # opening thumbnail
+OFFSET = INTRO + 0.4    # voice starts after the opening thumbnail
 # cues authored on the first take; warp maps them word-by-word onto the current narration
 WARP = np.array(json.load(open('src/warp.json')))
 def V(x):
@@ -131,12 +132,15 @@ def pop(m=84):
 # ---------------------------------------------------------------- MUSIC CUES
 # Key: D minor, release/independence in F major / D major colours.
 S = SC
+# 0. Opening thumbnail: hit, then whoosh into the hook
+add(sfx, 0.0, impact(2.5), 0.55)
+add(sfx, INTRO - 0.6, whoosh(1.0, True), 0.45)
 # 1. Hook: intriguing drone + clock ticks + riser, rewind at the end
 add(music, 0, pad([38, 45, 50, 53], S[1] - 0 + 1, bright=700), 0.55)
 add(music, 0, sub_drone(26, S[1] + 1), 0.5)
 for k in np.arange(0.5, S[1] - 1.5, 0.5):
     add(sfx, k, tick(), 0.35 if int(k * 2) % 2 == 0 else 0.22, pan=0.3)
-add(sfx, 0.4, impact(), 0.55)
+add(sfx, OFFSET, impact(), 0.5)
 add(sfx, S[1] - 3.6, riser(3.0), 0.5)
 add(sfx, S[1] - 1.7, rewind(2.0), 0.75)
 # 2. Who is Kodda: playful plucks that darken

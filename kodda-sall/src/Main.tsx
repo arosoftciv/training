@@ -1,5 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile} from 'remotion';
+import {Img, staticFile as sf} from 'remotion';
+import {INTRO, Tag} from './lib';
 import {S, useT, prog, FontFaces, Grain, Vignette, Logo, Captions, LowerShade, SourceLine} from './lib';
 import {SCENES, SOURCES} from './scenes';
 
@@ -22,6 +24,15 @@ export const Main: React.FC = () => {
       <Grain opacity={0.09} />
       {SOURCES.map((s, i) => (s ? <SourceLine key={i} text={s} a={S[i]} b={S[i + 1]} /> : null))}
       <Captions />
+      {/* opening thumbnail (first frame of the video) */}
+      {t < INTRO + 0.45 && (
+        <AbsoluteFill style={{opacity: 1 - prog(t, INTRO - 0.05, INTRO + 0.4), transform: `scale(${1 + prog(t, INTRO - 0.05, INTRO + 0.4) * 0.12})`}}>
+          <Img src={sf('img/vignette.jpg')} style={{width: 1080, height: 1920}} />
+          <div style={{position: 'absolute', left: 36, top: 1474}}>
+            <Tag color="#ffd9a0" style={{fontSize: 16, padding: '6px 12px'}}>Image d'illustration · authenticité non établie</Tag>
+          </div>
+        </AbsoluteFill>
+      )}
       <Logo />
       <Audio src={staticFile('audio/mix.wav')} />
     </AbsoluteFill>

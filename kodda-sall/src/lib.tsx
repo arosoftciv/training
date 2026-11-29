@@ -4,7 +4,8 @@ import wordsRaw from './words.json';
 import warpRaw from './warp.json';
 
 export const FPS = 30;
-export const OFF = 0.4; // voice offset in the video (s)
+export const INTRO = 1.2; // opening thumbnail (s)
+export const OFF = INTRO + 0.4; // voice offset in the video (s)
 // Cues were authored against the first narration take; warp.json maps those
 // timestamps word-by-word onto the current take (Brian), so every cue follows its word.
 const WARP: number[][] = warpRaw as number[][];

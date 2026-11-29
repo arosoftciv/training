@@ -24,7 +24,7 @@ export const Scene1: React.FC = () => {
   const [a, b] = [S[0], S[1]];
   const rw = lin(t, b - 1.2, b); // rewind progress
   const push = mix(1.12, 1.24, lin(t, 0, b));
-  const blur = mix(14, 0, prog(t, 0.1, 1.3));
+  const blur = mix(14, 0, prog(t, 1.25, 2.3));
   const shake = rw > 0 ? (rand(Math.floor(t * 30)) - 0.5) * 30 * rw : 0;
   const year = Math.round(mix(2026, 1990, prog(t, b - 1.1, b - 0.1)));
   const ui = [
