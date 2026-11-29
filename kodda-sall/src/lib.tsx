@@ -123,8 +123,13 @@ export const Bg: React.FC<{top?: string; bottom?: string; glow?: string}> = ({to
 
 /* ---------------------------------------------------------------- UI bits */
 export const Logo: React.FC = () => (
-  <Img src={staticFile('img/arosoft_logo.png')} style={{position: 'absolute', top: 46, right: 40, width: 128, opacity: 0.95,
-    filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.6))'}} />
+  <>
+    {/* protected corner: soft dark halo under the logo so nothing behind competes with it */}
+    <div style={{position: 'absolute', top: 0, right: 0, width: 300, height: 220, pointerEvents: 'none',
+      background: 'radial-gradient(ellipse 60% 55% at 72% 38%, rgba(4,6,12,0.62), rgba(4,6,12,0) 72%)', zIndex: 9998}} />
+    <Img src={staticFile('img/arosoft_logo.png')} style={{position: 'absolute', top: 46, right: 40, width: 128, zIndex: 9999,
+      filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.6))'}} />
+  </>
 );
 
 export const Tag: React.FC<{children: React.ReactNode; color?: string; style?: React.CSSProperties; o?: number}> = ({children, color = C.gold, style, o = 1}) => (

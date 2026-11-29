@@ -300,7 +300,7 @@ export const Scene5: React.FC = () => {
       <AbsoluteFill style={{background: `linear-gradient(180deg, ${dim > 0.5 ? '#07070a' : '#0c121c'}, #000)`}} />
       <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 40% at 50% 55%, rgba(255,170,80,${0.16 * toCandle}), transparent 70%)`}} />
       <Particles n={22} color="#ffcf8a" opacity={0.25 * toCandle + 0.05} speed={0.4} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', opacity: win(t, v(70.0), b, 1.0, 0.6)}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 190, textAlign: 'center', opacity: win(t, v(70.0), b, 1.0, 0.6)}}>
         <div style={{fontFamily: F.serif, fontWeight: 900, fontSize: 104, color: '#efe6d2', letterSpacing: 2}}>28 NOVEMBRE 1990</div>
         <div style={{fontFamily: F.sans, fontWeight: 500, fontSize: 32, color: '#b8b0a0', marginTop: 8, opacity: prog(t, v(79.3), v(80.2))}}>
           Inal · nuit du 27 au 28 novembre 1990</div>
@@ -395,7 +395,7 @@ export const Scene6: React.FC = () => {
           </div>
         </div>
       </div>
-      <div style={{position: 'absolute', left: 140, top: 120, opacity: win(t, a + 1.2, b)}}>
+      <div style={{position: 'absolute', left: 140, top: 178, opacity: win(t, a + 1.2, b)}}>
         <Tag>Reconstitution graphique · ne reproduit pas le texte officiel</Tag>
       </div>
       {/* scales */}
@@ -450,7 +450,7 @@ export const Scene7: React.FC = () => {
           ))}
           <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: F.cond, fontSize: 320, color: '#fff',
             textShadow: `-10px 0 rgba(255,0,60,0.7), 10px 0 rgba(0,220,255,0.7)`}}>{yr}</div>
-          <div style={{position: 'absolute', right: 70, top: 170, fontFamily: F.type, fontSize: 52, color: C.white}}>FF ▶▶</div>
+          <div style={{position: 'absolute', right: 70, top: 200, fontFamily: F.type, fontSize: 52, color: C.white}}>FF ▶▶</div>
         </AbsoluteFill>
       )}
       {/* date + photo */}
@@ -499,7 +499,7 @@ export const Scene7: React.FC = () => {
               );
             })}
           </svg>
-          <div style={{position: 'absolute', left: 0, right: 0, top: 130, textAlign: 'center', fontFamily: F.cond, fontSize: 96, color: C.white}}>
+          <div style={{position: 'absolute', left: 40, right: 40, top: 180, textAlign: 'center', fontFamily: F.cond, fontSize: 90, color: C.white, lineHeight: 1}}>
             UNE AFFAIRE QUI DÉPASSE LES FRONTIÈRES</div>
           <div style={{position: 'absolute', right: 50, top: 300, opacity: prog(t, v(127.0), v(127.6))}}>
             <div style={{...chip, fontSize: 24}}>→ Paris : FRANCE 24 · RFI</div>
@@ -530,7 +530,7 @@ export const Scene8: React.FC = () => {
       {/* hashtag stream */}
       {tags.map((h, i) => {
         const x = ((i * 260 + lt * (60 + i * 12)) % 1500) - 300;
-        return <div key={h} style={{position: 'absolute', left: x, top: 150 + (i % 3) * 64, fontFamily: F.sans, fontWeight: 800, fontSize: 40,
+        return <div key={h} style={{position: 'absolute', left: x, top: 190 + (i % 3) * 60, fontFamily: F.sans, fontWeight: 800, fontSize: 40,
           color: i % 2 ? C.gold : '#7fd6a8', opacity: 0.7 * prog(t, a + i * 0.15, a + 0.6 + i * 0.15)}}>{h}</div>;
       })}
       {/* category chips */}
@@ -585,15 +585,15 @@ export const Scene9: React.FC = () => {
       <Particles n={40} color="#ffe2a6" opacity={0.5 * light} speed={0.6} />
       {/* gallery */}
       <PhotoCard src="img/release_diallo.jpg" w={560} h={700} pos="50% 30%"
-        style={{left: 40, top: 300, transform: `rotate(-3deg) translateY(${-lt * 5}px)`, opacity: prog(t, a + 0.3, a + 1)}}
+        style={{left: 40, top: 350, transform: `rotate(-3deg) translateY(${-lt * 5}px)`, opacity: prog(t, a + 0.3, a + 1)}}
         credit="Avec le député Khaly Diallo, 28/11/2026 · capture TikTok (l'invisible)" />
       <PhotoCard src="img/release_haynah.jpg" w={430} h={560} pos="65% 30%"
-        style={{left: 610, top: 360, transform: `rotate(3deg) translateY(${-lt * 3}px)`, opacity: prog(t, a + 0.9, a + 1.6)}}
+        style={{left: 610, top: 410, transform: `rotate(3deg) translateY(${-lt * 3}px)`, opacity: prog(t, a + 0.9, a + 1.6)}}
         credit="Capture TikTok (Haynah TV)" />
-      <div style={{position: 'absolute', left: 610, top: 950, opacity: win(t, a + 1.6, v(151.0))}}>
+      <div style={{position: 'absolute', left: 610, top: 990, opacity: win(t, a + 1.6, v(151.0))}}>
         <Tag color="#ffcf8a" style={{fontSize: 17}}>Images non vérifiées indépendamment</Tag>
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 120, textAlign: 'center', opacity: win(t, v(144.4), b, 0.5, 0.4)}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 172, textAlign: 'center', opacity: win(t, v(144.4), b, 0.5, 0.4)}}>
         <div style={{fontFamily: F.cond, fontSize: 150, color: '#fff', lineHeight: 0.9, transform: `scale(${mix(1.3, 1, prog(t, v(144.4), v(145.1), backOut))})`,
           textShadow: '0 10px 50px rgba(0,0,0,0.6)'}}>KODDA SALL <span style={{color: C.gold}}>LIBÉRÉ</span></div>
         <div style={{fontFamily: F.sans, fontWeight: 700, fontSize: 36, color: '#ffe6b8', letterSpacing: 4, marginTop: 8, opacity: prog(t, v(144.9), v(145.6))}}>SAMEDI 28 NOVEMBRE 2026</div>
@@ -633,8 +633,8 @@ export const Scene10: React.FC = () => {
         transform: `translateY(${(1 - open) * -80}px)`}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: 540, height: 1920, background: 'linear-gradient(180deg, #04532f, #012213)'}}>
           <Particles n={25} color={C.flagGold} opacity={0.5} speed={0.7} />
-          <div style={{position: 'absolute', left: 30, top: 140, fontFamily: F.cond, fontSize: 150, color: C.flagGold, lineHeight: 0.9}}>1960</div>
-          <div style={{position: 'absolute', left: 34, top: 280, fontFamily: F.sans, fontWeight: 800, fontSize: 42, color: '#fff', letterSpacing: 2}}>INDÉPENDANCE</div>
+          <div style={{position: 'absolute', left: 30, top: 185, fontFamily: F.cond, fontSize: 150, color: C.flagGold, lineHeight: 0.9}}>1960</div>
+          <div style={{position: 'absolute', left: 34, top: 325, fontFamily: F.sans, fontWeight: 800, fontSize: 42, color: '#fff', letterSpacing: 2}}>INDÉPENDANCE</div>
           <div style={{position: 'absolute', left: 40, top: 430, opacity: prog(t, v(163.0), v(163.8))}}><FlagEmblem w={460} t={t} /></div>
           <div style={{position: 'absolute', left: 40, top: 780, width: 460, fontFamily: F.serif, fontStyle: 'italic', fontSize: 36, color: '#d7f0e1', lineHeight: 1.3,
             opacity: prog(t, v(164.2), v(165.2))}}>Souveraineté nationale</div>
@@ -645,8 +645,8 @@ export const Scene10: React.FC = () => {
       <div style={{position: 'absolute', right: 0, top: 0, width: leftW, height: 1920, overflow: 'hidden', opacity: open,
         transform: `translateY(${(1 - open) * 80}px)`}}>
         <div style={{position: 'absolute', right: 0, top: 0, width: 540, height: 1920, background: 'linear-gradient(180deg, #160b0b, #040202)'}}>
-          <div style={{position: 'absolute', right: 30, top: 140, fontFamily: F.cond, fontSize: 150, color: '#e9d9c0', lineHeight: 0.9}}>1990</div>
-          <div style={{position: 'absolute', right: 34, top: 280, fontFamily: F.sans, fontWeight: 800, fontSize: 42, color: '#fff', letterSpacing: 2}}>MÉMOIRE D'INAL</div>
+          <div style={{position: 'absolute', right: 30, top: 185, fontFamily: F.cond, fontSize: 150, color: '#e9d9c0', lineHeight: 0.9}}>1990</div>
+          <div style={{position: 'absolute', right: 34, top: 325, fontFamily: F.sans, fontWeight: 800, fontSize: 42, color: '#fff', letterSpacing: 2}}>MÉMOIRE D'INAL</div>
           <div style={{position: 'absolute', left: 60, top: 470, display: 'flex', gap: 28, flexWrap: 'wrap', width: 440}}>
             {new Array(7).fill(0).map((_, i) => <Candle key={i} t={t} seed={i * 2.2} h={60 + (i % 3) * 25} on={prog(t, v(168.0) + i * 0.15, v(168.6) + i * 0.15)} />)}
           </div>
@@ -719,7 +719,7 @@ export const Scene12: React.FC = () => {
   const kb = lin(t, a + 1.0, VIG1);
   const credits = prog(t, VIG1 - 0.2, VIG1 + 0.7);
   const scale = mix(1.18, 1.0, inP) + kb * 0.07;
-  const oy = mix(20, 78, kb);
+  const oy = 0;
   const sweep = prog(t, a + 0.3, a + 1.4);
   return (
     <AbsoluteFill>
