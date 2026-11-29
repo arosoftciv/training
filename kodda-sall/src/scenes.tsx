@@ -700,10 +700,10 @@ export const Scene11: React.FC = () => {
         <div style={{position: 'absolute', left: mix(900, 640, cursor), top: mix(1100, 830, cursor), opacity: cursor * (1 - prog(t, click + 0.6, click + 1))}}>
           <svg width="70" height="70" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2 4 7-3 1.5-4-7-5 4z" fill="#fff" stroke="#000" strokeWidth="1" /></svg>
         </div>
-        <div style={{position: 'absolute', left: 0, right: 0, top: 1010, display: 'flex', justifyContent: 'center', opacity: prog(t, v(183.2), v(184))}}>
-          <Img src={staticFile('img/arosoft_logo.png')} style={{width: 300}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: 960, display: 'flex', justifyContent: 'center', opacity: prog(t, v(183.2), v(184))}}>
+          <Img src={staticFile('img/arosoft_logo.png')} style={{width: 250}} />
         </div>
-        <div style={{position: 'absolute', left: 0, right: 0, top: 1150, textAlign: 'center', fontFamily: F.sans, fontWeight: 600, fontSize: 30, color: '#cfd5df',
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1170, textAlign: 'center', fontFamily: F.sans, fontWeight: 600, fontSize: 30, color: '#cfd5df',
           opacity: prog(t, v(183.6), v(184.4))}}>L'actualité africaine : les faits, le contexte, l'histoire</div>
       </div>
     </AbsoluteFill>
