@@ -22,11 +22,11 @@ const NKC: [number, number] = [-15.98, 18.09];
 export const Scene1: React.FC = () => {
   const t = useT();
   const [a, b] = [S[0], S[1]];
-  const rw = lin(t, 14.9, 16.1); // rewind progress
-  const push = mix(1.12, 1.24, lin(t, 0, 15));
+  const rw = lin(t, b - 1.2, b); // rewind progress
+  const push = mix(1.12, 1.24, lin(t, 0, b));
   const blur = mix(14, 0, prog(t, 0.1, 1.3));
   const shake = rw > 0 ? (rand(Math.floor(t * 30)) - 0.5) * 30 * rw : 0;
-  const year = Math.round(mix(2026, 1990, prog(t, 15.0, 16.0)));
+  const year = Math.round(mix(2026, 1990, prog(t, b - 1.1, b - 0.1)));
   const ui = [
     {x: 70, y: 300, t0: 1.6, el: <div style={chip}>{Icon.heart(34)} <b>Réactions</b></div>},
     {x: 690, y: 380, t0: 2.4, el: <div style={chip}>{Icon.play(30)} <b>1,8 M vues*</b></div>},
@@ -45,7 +45,7 @@ export const Scene1: React.FC = () => {
         <Img src={staticFile('img/kodda_30.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${push})`, objectPosition: '50% 30%'}} />
         <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.65))'}} />
       </div>
-      <div style={{position: 'absolute', left: 230, top: 1030, opacity: win(t, 1.0, 14.8)}}>
+      <div style={{position: 'absolute', left: 230, top: 1030, opacity: win(t, 1.0, b - 1.3)}}>
         <Tag color="#9cc3ff">Image extraite de sa vidéo · TikTok</Tag>
       </div>
       {ui.map((u, i) => {
@@ -58,8 +58,8 @@ export const Scene1: React.FC = () => {
       <Kinetic text="MAURITANIE" t0={v(3.55)} t1={v(5.0)} size={190} y={1090} color={C.gold} />
       <Kinetic text="INTERPELLÉ" t0={v(5.05)} t1={v(10.7)} size={200} y={1090} color={C.red} />
       <Kinetic text="POURQUOI ?" t0={v(10.8)} t1={v(13.8)} size={190} y={1090} />
-      <Kinetic text="36 ANS PLUS TÔT" t0={v(13.85)} t1={16.1} size={150} y={1095} color={C.gold} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 140, textAlign: 'center', fontFamily: F.sans, fontSize: 17, color: '#aab', opacity: win(t, 2.6, 14.6)}}>
+      <Kinetic text="36 ANS PLUS TÔT" t0={v(13.85)} t1={b} size={150} y={1095} color={C.gold} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 140, textAlign: 'center', fontFamily: F.sans, fontSize: 17, color: '#aab', opacity: win(t, 2.6, b - 1.5)}}>
         * vues de la vidéo selon FRANCE 24 Afrique
       </div>
       {/* rewind */}
@@ -702,7 +702,7 @@ export const Scene11: React.FC = () => {
           <svg width="70" height="70" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2 4 7-3 1.5-4-7-5 4z" fill="#fff" stroke="#000" strokeWidth="1" /></svg>
         </div>
         <div style={{position: 'absolute', left: 0, right: 0, top: 1010, display: 'flex', justifyContent: 'center', opacity: prog(t, v(183.2), v(184))}}>
-          <Img src={staticFile('img/arosoft_logo.svg')} style={{width: 460}} />
+          <Img src={staticFile('img/arosoft_logo.png')} style={{width: 300}} />
         </div>
         <div style={{position: 'absolute', left: 0, right: 0, top: 1150, textAlign: 'center', fontFamily: F.sans, fontWeight: 600, fontSize: 30, color: '#cfd5df',
           opacity: prog(t, v(183.6), v(184.4))}}>L'actualité africaine : les faits, le contexte, l'histoire</div>
@@ -724,7 +724,7 @@ export const Scene11: React.FC = () => {
             Informations actualisées au 29 novembre 2026.</div>
           <div style={{marginTop: 36, display: 'flex', alignItems: 'center', gap: 20}}>
             <span style={{fontSize: 24, color: '#aeb6c2'}}>Réalisation</span>
-            <Img src={staticFile('img/arosoft_logo.svg')} style={{width: 260}} />
+            <Img src={staticFile('img/arosoft_logo.png')} style={{width: 170}} />
           </div>
         </AbsoluteFill>
       )}

@@ -9,7 +9,7 @@ export const Cover: React.FC = () => (
     <div style={{position: 'absolute', left: 0, top: 0, width: 540, height: 1920, background: 'linear-gradient(180deg, #04532f, #01200f)'}} />
     <div style={{position: 'absolute', right: 0, top: 0, width: 540, height: 1920, background: 'linear-gradient(180deg, #1a0b0b, #030101)'}} />
     <div style={{position: 'absolute', left: 30, top: 150, opacity: 0.35, transform: 'rotate(-6deg)'}}><FlagFlat w={430} /></div>
-    <div style={{position: 'absolute', right: 70, top: 120, display: 'flex', gap: 34, opacity: 0.85}}>
+    <div style={{position: 'absolute', right: 80, top: 205, display: 'flex', gap: 34, opacity: 0.85}}>
       {[0, 1, 2].map((i) => <Candle key={i} t={i * 1.3} seed={i} h={110 + i * 35} />)}
     </div>
     {/* portrait */}
@@ -27,7 +27,7 @@ export const Cover: React.FC = () => (
       <div style={{fontFamily: F.cond, fontSize: 92, color: C.gold, lineHeight: 0.95, marginTop: 8}}>L'HISTOIRE DERRIÈRE<br />SON ARRESTATION</div>
       <div style={{fontFamily: F.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 46, color: '#efe6d2', marginTop: 24}}>28 novembre : une date, deux mémoires</div>
     </div>
-    <Img src={staticFile('img/arosoft_logo.svg')} style={{position: 'absolute', top: 54, right: 44, width: 220}} />
+    <Img src={staticFile('img/arosoft_logo.png')} style={{position: 'absolute', top: 46, right: 40, width: 150}} />
     <Vignette strength={0.55} />
     <Grain opacity={0.08} />
   </AbsoluteFill>

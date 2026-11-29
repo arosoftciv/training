@@ -1,13 +1,26 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import wordsRaw from './words.json';
+import warpRaw from './warp.json';
 
 export const FPS = 30;
 export const OFF = 0.4; // voice offset in the video (s)
-export const TOTAL = 194.5;
-// scene starts, video seconds (voice timestamps + OFF)
-export const S = [0, 16.1, 34.3, 52.4, 70.1, 92.5, 110.4, 129.0, 144.6, 160.8, 179.5, TOTAL];
-export const v = (voiceSec: number) => voiceSec + OFF; // voice time -> video time
+// Cues were authored against the first narration take; warp.json maps those
+// timestamps word-by-word onto the current take (Brian), so every cue follows its word.
+const WARP: number[][] = warpRaw as number[][];
+export const warp = (x: number) => {
+  if (x <= WARP[0][0]) return x;
+  const last = WARP[WARP.length - 1];
+  if (x >= last[0]) return last[1] + (x - last[0]);
+  let lo = 0, hi = WARP.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (WARP[m][0] <= x) lo = m; else hi = m; }
+  const [x0, y0] = WARP[lo], [x1, y1] = WARP[hi];
+  return y0 + ((x - x0) / (x1 - x0)) * (y1 - y0);
+};
+export const v = (oldVoiceSec: number) => warp(oldVoiceSec) + OFF; // authored voice time -> video time
+export const TOTAL = Math.ceil((v(188.3) + 6.0) * 30) / 30;
+// scene starts (video seconds)
+export const S = [0, ...[15.7, 33.9, 52.0, 69.7, 92.1, 110.0, 128.6, 144.2, 160.4, 179.1].map(v), TOTAL];
 
 export const C = {
   ink: '#06080c',
@@ -108,7 +121,7 @@ export const Bg: React.FC<{top?: string; bottom?: string; glow?: string}> = ({to
 
 /* ---------------------------------------------------------------- UI bits */
 export const Logo: React.FC = () => (
-  <Img src={staticFile('img/arosoft_logo.svg')} style={{position: 'absolute', top: 54, right: 44, width: 176, opacity: 0.92,
+  <Img src={staticFile('img/arosoft_logo.png')} style={{position: 'absolute', top: 46, right: 40, width: 128, opacity: 0.95,
     filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.6))'}} />
 );
 

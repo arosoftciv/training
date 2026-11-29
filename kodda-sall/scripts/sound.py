@@ -6,14 +6,19 @@ from scipy.signal import butter, sosfilt, fftconvolve
 
 SR = 48000
 OFFSET = 0.4            # voice starts 0.4 s into the video
-TOTAL = 194.5           # video length (s)
+# cues authored on the first take; warp maps them word-by-word onto the current narration
+WARP = np.array(json.load(open('src/warp.json')))
+def V(x):
+    if x >= WARP[-1, 0]: return WARP[-1, 1] + (x - WARP[-1, 0]) + OFFSET
+    return float(np.interp(x, WARP[:, 0], WARP[:, 1])) + OFFSET
+TOTAL = np.ceil((V(188.3) + 6.0) * 30) / 30
+VOICE_FILE = 'public/audio/vo_brian.mp3'
 N = int(SR * TOTAL)
 rng = np.random.default_rng(7)
 
 # scene starts in VOICE time (from word timestamps) -> video time
-SC = [0, 15.7, 33.9, 52.0, 69.7, 92.1, 110.0, 128.6, 144.2, 160.4, 179.1]
-SC = [s + OFFSET for s in SC]
-VO_END = 188.1 + OFFSET
+SC = [0] + [V(s) for s in [15.7, 33.9, 52.0, 69.7, 92.1, 110.0, 128.6, 144.2, 160.4, 179.1]]
+VO_END = V(187.82) + 0.3
 
 def t_arr(d): return np.arange(int(SR * d)) / SR
 def lp(x, f, o=2): return sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
@@ -164,7 +169,7 @@ add(music, S[5], pad([34, 41, 46, 50], S[6] - S[5] + 1, bright=600), 0.5)
 add(music, S[5], sub_drone(22, S[6] - S[5] + 1), 0.4)
 for i, k in enumerate(np.arange(S[5] + 0.5, S[6] - 3, 1.4)):
     add(sfx, k, shutter(), 0.25, pan=-0.3)          # paper / stamp texture
-add(sfx, 104.5 + OFFSET, gavel(), 0.75)
+add(sfx, V(104.5), gavel(), 0.75)
 add(sfx, S[6] - 1.8, rewind(2.0), 0.6)           # fast travel back to 2026 (reverse of rewind)
 # 7. Arrest: tension pulse 100 bpm + ticking
 add(music, S[6], pad([38, 44, 50, 53], S[7] - S[6] + 1, bright=800), 0.45)
@@ -196,8 +201,8 @@ add(sfx, S[10] - 1.2, whoosh(1.2), 0.35)
 add(music, S[10], pad([41, 48, 53, 57, 60, 65], TOTAL - S[10], bright=2200, fade=2.5), 0.45)
 for k in (S[10] + 0.3, S[10] + 1.6, S[10] + 2.9):
     add(sfx, k, thump(60, 0.5), 0.5)
-add(sfx, 182.4 + OFFSET, pop(91), 0.6)            # subscribe click
-add(sfx, 182.6 + OFFSET, pop(96), 0.4)
+add(sfx, V(182.4), pop(91), 0.6)            # subscribe click
+add(sfx, V(182.6), pop(96), 0.4)
 add(sfx, VO_END + 0.3, impact(4), 0.4)
 
 # ---------------------------------------------------------------- REVERB
@@ -211,7 +216,7 @@ def reverb(x, dur=2.4, mix=0.25):
 music = reverb(music, 3.0, 0.35); sfx = reverb(sfx, 1.6, 0.18)
 
 # ---------------------------------------------------------------- VOICE + DUCKING
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'public/audio/vo_a.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', VOICE_FILE, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
                      capture_output=True, check=True).stdout
 vo = np.frombuffer(raw, np.float32).astype(np.float64)
 vo = hp(vo, 70)
