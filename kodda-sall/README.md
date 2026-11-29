@@ -1,6 +1,6 @@
 # Kodda Sall : l'histoire derrière son arrestation
 
-Documentaire vertical en motion design (1080×1920, 30 i/s, environ 3 min 12 s), réalisé avec Remotion pour AroSoft.
+Documentaire vertical en motion design (1080×1920, 30 i/s, environ 3 min 20 s), réalisé avec Remotion pour AroSoft.
 
 ## Livrables (`out/`)
 - `kodda_sall_documentaire.mp4` : vidéo finale, H.264 + AAC, avec la voix off, les sous-titres incrustés et le design sonore.
@@ -38,6 +38,7 @@ Documentaire vertical en motion design (1080×1920, 30 i/s, environ 3 min 12 s),
 - **Représentation d'Inal** : aucune image de violence. Elle est uniquement symbolique (silhouettes, puis bougies).
 
 ## À fournir / à vérifier par AroSoft
+- **Vignette récapitulative** (fournie par AroSoft) : affichée 8,5 s après la narration, avant le générique. Son ancien logo a été masqué au profit du logo officiel, et la photo « Inal – 1990 » est étiquetée « image d'illustration · authenticité non établie ».
 - **Logo** : logo officiel AroSoft, fond supprimé (`public/img/arosoft_logo.png`), en miniature en haut à droite.
 - **Droits** : vérifiez les droits d'utilisation des captures TikTok et FRANCE 24 avant une diffusion commerciale.
 

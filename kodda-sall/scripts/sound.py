@@ -11,7 +11,9 @@ WARP = np.array(json.load(open('src/warp.json')))
 def V(x):
     if x >= WARP[-1, 0]: return WARP[-1, 1] + (x - WARP[-1, 0]) + OFFSET
     return float(np.interp(x, WARP[:, 0], WARP[:, 1])) + OFFSET
-TOTAL = np.ceil((V(188.3) + 6.0) * 30) / 30
+VIG0 = V(187.9) + 0.2
+VIG1 = VIG0 + 8.5
+TOTAL = np.ceil((VIG1 + 6.0) * 30) / 30
 VOICE_FILE = 'public/audio/vo_brian.mp3'
 N = int(SR * TOTAL)
 rng = np.random.default_rng(7)
@@ -203,7 +205,13 @@ for k in (S[10] + 0.3, S[10] + 1.6, S[10] + 2.9):
     add(sfx, k, thump(60, 0.5), 0.5)
 add(sfx, V(182.4), pop(91), 0.6)            # subscribe click
 add(sfx, V(182.6), pop(96), 0.4)
-add(sfx, VO_END + 0.3, impact(4), 0.4)
+# recap thumbnail: whoosh in, row ticks, then credits hit
+add(sfx, VIG0 - 0.5, whoosh(1.2, True), 0.5)
+add(sfx, VIG0 + 0.1, impact(3), 0.45)
+for i in range(5):
+    add(sfx, VIG0 + 1.6 + i * 0.95, pop(84 + i * 2), 0.45)
+add(music, VIG0, pad([53, 57, 60, 65], VIG1 - VIG0 + 1.5, bright=2600, fade=1.5), 0.35)
+add(sfx, VIG1, impact(4), 0.4)
 
 # ---------------------------------------------------------------- REVERB
 def reverb(x, dur=2.4, mix=0.25):
@@ -245,6 +253,8 @@ music *= (v_rms * 10 ** (-19 / 20)) / rms(music[sp])   # music ~19 dB under the 
 sfx *= (v_rms * 10 ** (-21 / 20)) / rms(sfx[sp])
 print('voice rms dB %.1f | music under voice %.1f | music in pauses %.1f | sfx %.1f' % (
     20 * np.log10(v_rms), 20 * np.log10(rms(music[sp])), 20 * np.log10(rms(music[~sp][: int(188 * SR)])), 20 * np.log10(rms(sfx[sp]))))
+lift = 1 + 1.0 * np.clip((np.arange(N) / SR - VO_END) / 1.5, 0, 1)   # +6 dB once the narration is over
+music *= lift[:, None]; sfx *= lift[:, None]
 mix = np.stack([v_out, v_out], 1) + music + sfx
 # fade out
 nf = int(3.0 * SR); mix[-nf:] *= np.linspace(1, 0, nf)[:, None]

@@ -18,9 +18,11 @@ export const warp = (x: number) => {
   return y0 + ((x - x0) / (x1 - x0)) * (y1 - y0);
 };
 export const v = (oldVoiceSec: number) => warp(oldVoiceSec) + OFF; // authored voice time -> video time
-export const TOTAL = Math.ceil((v(188.3) + 6.0) * 30) / 30;
+export const VIG0 = v(187.9) + 0.2;           // recap thumbnail starts after the last word
+export const VIG1 = VIG0 + 8.5;                // then credits
+export const TOTAL = Math.ceil((VIG1 + 6.0) * 30) / 30;
 // scene starts (video seconds)
-export const S = [0, ...[15.7, 33.9, 52.0, 69.7, 92.1, 110.0, 128.6, 144.2, 160.4, 179.1].map(v), TOTAL];
+export const S = [0, ...[15.7, 33.9, 52.0, 69.7, 92.1, 110.0, 128.6, 144.2, 160.4, 179.1].map(v), VIG0, TOTAL];
 
 export const C = {
   ink: '#06080c',
@@ -190,7 +192,7 @@ const CHUNKS: Chunk[] = (() => {
 export const Captions: React.FC = () => {
   const t = useT();
   const c = CHUNKS.find((k) => t >= k.s - 0.05 && t < k.e);
-  if (!c) return null;
+  if (!c || t > VIG0 - 0.2) return null;
   const p = prog(t, c.s - 0.05, c.s + 0.2, backOut);
   return (
     <div style={{position: 'absolute', left: 40, right: 40, top: 1330, display: 'flex', justifyContent: 'center'}}>
@@ -213,7 +215,7 @@ export const Captions: React.FC = () => {
 
 /** dark band behind captions/sources for legibility */
 export const LowerShade: React.FC = () => (
-  <AbsoluteFill style={{pointerEvents: 'none', background: 'linear-gradient(180deg, transparent 58%, rgba(4,6,10,0.78) 70%, rgba(4,6,10,0.9) 86%, rgba(4,6,10,0.95) 100%)'}} />
+  <AbsoluteFill style={{pointerEvents: 'none', opacity: 1 - prog(useT(), VIG0 - 0.4, VIG0 + 0.2), background: 'linear-gradient(180deg, transparent 58%, rgba(4,6,10,0.78) 70%, rgba(4,6,10,0.9) 86%, rgba(4,6,10,0.95) 100%)'}} />
 );
 
 /* ------------------------------------------------------------ flags & icons */

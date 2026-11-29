@@ -6,7 +6,7 @@ import world110 from 'world-atlas/countries-110m.json';
 import world50 from 'world-atlas/countries-50m.json';
 import {
   C, F, S, v, useT, prog, lin, win, mix, rand, backOut, noise1,
-  Bg, Particles, Kinetic, Tag, FlagEmblem, FlagFlat, Candle, Soldier, Scales, Icon, PhotoCard,
+  VIG0, VIG1, Bg, Particles, Kinetic, Tag, FlagEmblem, FlagFlat, Candle, Soldier, Scales, Icon, PhotoCard,
 } from './lib';
 
 const W = 1080;
@@ -679,12 +679,11 @@ export const Scene11: React.FC = () => {
   const click = v(182.3);
   const subbed = t > click + 0.15;
   const cursor = prog(t, v(181.6), click);
-  const credits = prog(t, v(188.3), v(189.2));
   return (
     <AbsoluteFill>
       <Bg top="#0c1220" glow="rgba(242,193,78,0.14)" />
       <Particles n={40} color={C.gold} opacity={0.45} speed={0.5} />
-      <div style={{opacity: 1 - credits}}>
+      <div>
         {['COMPRENDRE', 'VÉRIFIER', "S'INFORMER"].map((w, i) => (
           <Kinetic key={w} text={w} t0={v(179.4) + i * 0.75} size={150} y={190 + i * 165} color={i === 1 ? C.gold : C.white} />
         ))}
@@ -707,6 +706,47 @@ export const Scene11: React.FC = () => {
         <div style={{position: 'absolute', left: 0, right: 0, top: 1150, textAlign: 'center', fontFamily: F.sans, fontWeight: 600, fontSize: 30, color: '#cfd5df',
           opacity: prog(t, v(183.6), v(184.4))}}>L'actualité africaine : les faits, le contexte, l'histoire</div>
       </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ============================================================ 12. VIGNETTE RÉCAP + GÉNÉRIQUE */
+const ROWS = [919, 1039, 1154, 1269, 1384]; // timeline rows in the 1080x1920 thumbnail
+export const Scene12: React.FC = () => {
+  const t = useT();
+  const a = VIG0;
+  const inP = prog(t, a, a + 1.1);
+  const kb = lin(t, a + 1.0, VIG1);
+  const credits = prog(t, VIG1 - 0.2, VIG1 + 0.7);
+  const scale = mix(1.18, 1.0, inP) + kb * 0.07;
+  const oy = mix(20, 78, kb);
+  const sweep = prog(t, a + 0.3, a + 1.4);
+  return (
+    <AbsoluteFill>
+      <Bg top="#0c1220" glow="rgba(242,193,78,0.14)" />
+      <Particles n={40} color={C.gold} opacity={0.45} speed={0.5} />
+      <AbsoluteFill style={{opacity: 1 - credits, transform: `scale(${scale})`, transformOrigin: `50% ${oy}%`, filter: `blur(${(1 - inP) * 12}px)`}}>
+        <Img src={staticFile('img/vignette.jpg')} style={{width: 1080, height: 1920}} />
+        {/* light sweep */}
+        <div style={{position: 'absolute', top: 0, bottom: 0, width: 260, left: mix(-300, 1200, sweep), opacity: sweep < 1 ? 0.5 : 0,
+          background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)', transform: 'skewX(-18deg)'}} />
+        {/* timeline rows light up one by one */}
+        {ROWS.map((y, i) => {
+          const s0 = a + 1.6 + i * 0.95;
+          const on = prog(t, s0, s0 + 0.35) * (1 - prog(t, s0 + 0.95, s0 + 1.3));
+          return (
+            <React.Fragment key={i}>
+              <div style={{position: 'absolute', left: 130, top: y - 52, width: 860, height: 104, borderRadius: 14, opacity: on,
+                border: `3px solid ${C.gold}`, boxShadow: `0 0 34px rgba(242,193,78,0.75), inset 0 0 24px rgba(242,193,78,0.25)`}} />
+              <div style={{position: 'absolute', left: 270 - 13, top: y - 13, width: 26, height: 26, borderRadius: 26, background: C.gold,
+                opacity: on, boxShadow: `0 0 24px ${C.gold}`, transform: `scale(${1 + on * 0.4})`}} />
+            </React.Fragment>
+          );
+        })}
+        <div style={{position: 'absolute', left: 36, top: 1474, opacity: prog(t, a + 1.2, a + 1.8)}}>
+          <Tag color="#ffd9a0" style={{fontSize: 16, padding: '6px 12px'}}>Image d'illustration · authenticité non établie</Tag>
+        </div>
+      </AbsoluteFill>
       {/* credits / sources */}
       {credits > 0 && (
         <AbsoluteFill style={{opacity: credits, padding: '170px 70px', boxSizing: 'border-box', fontFamily: F.sans, color: '#e8ecf2'}}>
@@ -715,8 +755,8 @@ export const Scene11: React.FC = () => {
             {['RFI, repris par Cridem — libération de Kodda Sall', 'FRANCE 24 Afrique — convocation, audience de la vidéo', 'Info Plus — interpellation et libération',
               'DËKBI — contexte historique du massacre d\'Inal', 'Nations unies — communication sur les violations des droits humains',
               'UPR Info — témoignage de l\'Alliance des orphelins de Mauritanie', 'Afriksoir · Guinee360 · Benin Web TV · Sunugal24 · Afreeque',
-              'Captures TikTok : @diaspomedia, Ribé officiel, l\'invisible, Haynah TV'].map((s, i) => (
-              <div key={i} style={{opacity: prog(t, v(188.4) + i * 0.12, v(188.9) + i * 0.12)}}>• {s}</div>
+              'Captures TikTok : @diaspomedia, Ribé officiel, l\'invisible, Haynah TV', 'Vignette récapitulative : visuel AroSoft'].map((s, i) => (
+              <div key={i} style={{opacity: prog(t, VIG1 + 0.2 + i * 0.12, VIG1 + 0.7 + i * 0.12)}}>• {s}</div>
             ))}
           </div>
           <div style={{marginTop: 30, fontSize: 23, color: '#aeb6c2', lineHeight: 1.5}}>
@@ -732,7 +772,7 @@ export const Scene11: React.FC = () => {
   );
 };
 
-export const SCENES = [Scene1, Scene2, Scene3, Scene4, Scene5, Scene6, Scene7, Scene8, Scene9, Scene10, Scene11];
+export const SCENES = [Scene1, Scene2, Scene3, Scene4, Scene5, Scene6, Scene7, Scene8, Scene9, Scene10, Scene11, Scene12];
 export const SOURCES = [
   'Extrait vidéo : TikTok (@diaspomedia) · Audience : FRANCE 24 Afrique',
   'Photo : capture FRANCE 24 Afrique · Audience : selon la presse',
@@ -744,5 +784,6 @@ export const SOURCES = [
   'RFI / Cridem · Guinee360 · Afriksoir · TikTok (Ribé officiel)',
   'RFI / Cridem · Info Plus · Afriksoir · TikTok (l\'invisible, Haynah TV)',
   'DËKBI · UPR Info · Illustrations',
+  '',
   '',
 ];
